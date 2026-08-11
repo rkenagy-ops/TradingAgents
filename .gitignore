@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+.vscode
+.claude
+
 # Distribution / packaging
 .Python
 build/
@@ -206,6 +209,7 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+.playwright-MCP
 
 # Marimo
 marimo/_static/
@@ -221,3 +225,20 @@ __marimo__/
 # Enterprise env file (secrets) and generated run reports
 .env.enterprise
 reports/
+
+# memory-bank MCP local state
+memory-bank/
+.gstack/
+capacity-watch.log
+
+# Portable runtime state: assistant.db, reports, vendor cache, reflection
+# memory, and copied credentials. Lives inside the repo (instead of
+# ~/.tradingagents) so the whole experiment travels on one drive — see
+# new_pc.md. Never commit it: it holds the paper-trading history AND, if you
+# followed the credential steps, private keys.
+data/
+
+# Migration fingerprints from scripts/verify_migration.py --json. Point-in-time
+# diagnostics, regenerable in one command, and stale the moment a trade lands —
+# a committed copy would read as 'history lost' on a later diff.
+*_move.json
